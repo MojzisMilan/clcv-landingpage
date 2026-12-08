@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude AI – vibe coding: vytvořte web a aplikaci bez programování | ICT Pro</title>
+<meta name="description" content="2denní kurz Claude AI a vibe codingu. Za dva dny si vytvoříte vlastní web, interaktivní nástroj a automatizační skript – bez znalosti programování. Praha, Brno, hybridně.">
+<meta property="og:title" content="Vytvořte web a aplikaci bez programování. S Claude AI.">
+<meta property="og:description" content="2denní praktický kurz vibe codingu. Odcházíte s publikovaným webem, nástrojem, skriptem a certifikátem ICT Pro.">
+<meta property="og:type" content="website">
+<style>
+  /* Písmo VAG Rounded jako na skoleni-ict.cz. Pro spolehlivé načtení uložte soubory do složky ./fonts
+     (vag-rounded-ce-black.woff2/.woff, vag-rounded-ce-bold.woff2/.woff). Bez nich se použije Arial. */
+  @font-face{font-family:"VAG Rounded";font-weight:700;font-style:normal;font-display:swap;
+    src:url("fonts/vag-rounded-ce-black.woff2") format("woff2"),
+        url("fonts/vag-rounded-ce-black.woff") format("woff"),
+        url("https://www.skoleni-ict.cz/fonts/vag-rounded-ce-black.woff2") format("woff2")}
+
+  :root{
+    --brown:#381a0c;      /* text a hlavní tmavá barva webu */
+    --yellow:#ecac00;     /* tlačítka */
+    --yellow-d:#c79f09;
+    --yellow-l:#fab90f;
+    --bg:#f4f3f2;         /* pozadí webu */
+    --line:#c5c6c7;
+    --soft:#eceded;
+    --grey:#808285;
+    --link:#6e8792;
+    --head:"VAG Rounded","Arial Rounded MT Bold",Arial,Helvetica,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:Arial,Helvetica,sans-serif;color:var(--brown);background:var(--bg);line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+  section{padding:84px 0}
+  h1,h2,h3,summary,.btn,.fact b,.p,.term b{font-family:var(--head);font-weight:700}
+  h1,h2,h3{line-height:1.15;letter-spacing:-.01em}
+  h2{font-size:clamp(1.8rem,3.4vw,2.5rem);margin-bottom:14px}
+  .eyebrow{display:inline-block;font-family:var(--head);font-weight:700;font-size:.82rem;letter-spacing:.1em;text-transform:uppercase;color:#856100;margin-bottom:14px;padding-bottom:4px;border-bottom:3px solid var(--yellow)}
+  .lead{color:#5b4339;font-size:1.1rem;max-width:680px}
+  .btn{display:inline-block;background:var(--yellow);color:var(--brown);text-decoration:none;padding:16px 32px;border-radius:0;border:2px solid var(--yellow);transition:background .15s,transform .15s}
+  .btn:hover{background:var(--yellow-l);border-color:var(--yellow-l);transform:translateY(-2px)}
+  .btn.ghost{background:transparent;border-color:var(--brown)}
+  .btn.ghost:hover{background:var(--brown);color:#fff;border-color:var(--brown)}
+
+  /* hlavička */
+  .top{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line)}
+  .top .wrap{display:flex;align-items:center;justify-content:space-between;height:72px}
+  .logo{display:block;height:44px;width:auto}
+  .top .btn{padding:10px 22px;font-size:.95rem}
+
+  /* hero */
+  .hero{padding:84px 0 96px;background:var(--bg);border-bottom:1px solid var(--line)}
+  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center}
+  .hero h1{font-size:clamp(2.2rem,5vw,3.6rem);margin-bottom:22px}
+  .hero h1 em{font-style:normal;background:linear-gradient(transparent 62%,var(--yellow) 62%,var(--yellow) 92%,transparent 92%);padding:0 4px}
+  .hero p.lead{margin-bottom:32px}
+  .cta-row{display:flex;gap:14px;flex-wrap:wrap}
+  .badges{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
+  .badge{font-size:.85rem;color:var(--brown);background:#fff;border:1px solid var(--line);padding:6px 14px}
+
+  /* ukázka konverzace */
+  .mock{background:#fff;border:1px solid var(--line);border-top:6px solid var(--yellow);padding:22px;box-shadow:0 20px 50px rgba(56,26,12,.12)}
+  .mock .dots{display:flex;gap:6px;margin-bottom:16px}
+  .mock .dots i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+  .bubble{padding:14px 16px;font-size:.95rem;margin-bottom:12px}
+  .bubble.me{background:var(--soft)}
+  .bubble.ai{background:#fff6dc;border:1px solid var(--yellow)}
+  .bubble small{display:block;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--grey);margin-bottom:4px}
+  .bar{height:8px;background:var(--soft);margin-top:10px;overflow:hidden}
+  .bar b{display:block;height:100%;width:78%;background:var(--yellow)}
+
+  /* fakta */
+  .facts{padding:0;background:var(--brown)}
+  .facts-grid{display:grid;grid-template-columns:repeat(4,1fr)}
+  .fact{padding:30px 22px;border-left:1px solid rgba(255,255,255,.15)}
+  .fact:first-child{border-left:0}
+  .fact b{display:block;font-size:1.6rem;color:var(--yellow);letter-spacing:-.01em}
+  .fact span{color:#e9ded8;font-size:.92rem}
+
+  .white{background:#fff}
+
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:44px}
+  .card{background:var(--bg);border:1px solid var(--line);border-top:4px solid var(--yellow);padding:28px}
+  .card .ic{font-size:1.8rem;margin-bottom:14px}
+  .card h3{font-size:1.15rem;margin-bottom:8px}
+  .card p{color:#5b4339;font-size:.97rem}
+
+  /* výstupy */
+  .outcomes{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+  .checks{list-style:none;margin-top:28px;display:grid;gap:14px}
+  .checks li{display:flex;gap:14px;align-items:flex-start;padding:16px 18px;background:#fff;border:1px solid var(--line)}
+  .checks li::before{content:"✓";flex:none;width:26px;height:26px;border-radius:50%;background:var(--yellow);color:var(--brown);font-weight:800;display:grid;place-items:center;font-size:.9rem}
+  .checks strong{display:block}
+  .checks span{color:#5b4339;font-size:.92rem}
+  .deliver{background:var(--brown);color:#fff;padding:36px;border-top:6px solid var(--yellow)}
+  .deliver h3{font-size:1.3rem;margin-bottom:18px;color:var(--yellow)}
+  .deliver ul{list-style:none;display:grid;gap:12px}
+  .deliver li{padding-left:28px;position:relative}
+  .deliver li::before{content:"→";position:absolute;left:0;color:var(--yellow);font-weight:700}
+
+  /* osnova + FAQ */
+  .syll{margin-top:40px;display:grid;gap:12px}
+  details{background:var(--bg);border:1px solid var(--line);padding:0 22px}
+  details[open]{border-color:var(--yellow);background:#fff}
+  summary{cursor:pointer;list-style:none;padding:18px 0;display:flex;gap:16px;align-items:center}
+  summary::-webkit-details-marker{display:none}
+  summary .n{flex:none;width:34px;height:34px;background:var(--brown);color:var(--yellow);display:grid;place-items:center;font-size:.95rem}
+  summary::after{content:"+";margin-left:auto;font-size:1.5rem;color:#856100}
+  details[open] summary::after{content:"–"}
+  details p{padding:0 0 20px 50px;color:#5b4339}
+  .faq{margin-top:36px;display:grid;gap:12px;max-width:820px}
+  .faq details p{padding-left:0}
+
+  /* pro koho */
+  .aud{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+  .aud span{background:#fff;border:1px solid var(--line);padding:12px 20px}
+  .note{margin-top:26px;color:#5b4339;max-width:680px}
+
+  /* termíny */
+  .terms{margin-top:40px;display:grid;gap:12px}
+  .term{display:grid;grid-template-columns:1.2fr 1fr 1fr auto;gap:16px;align-items:center;background:#fff;border:1px solid var(--line);padding:18px 22px}
+  .term b{font-size:1.1rem}
+  .tag{display:inline-block;font-size:.78rem;font-weight:700;padding:4px 12px;background:var(--soft);color:var(--brown);border:1px solid var(--line)}
+  .tag.pres{background:#fff6dc;border-color:var(--yellow)}
+  .term .btn{padding:11px 24px;font-size:.95rem}
+  .priceBox{margin-top:36px;display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between;background:var(--brown);color:#fff;padding:34px;border-top:6px solid var(--yellow)}
+  .priceBox .p{font-size:2.4rem;letter-spacing:-.02em;color:var(--yellow)}
+  .priceBox small{display:block;color:#e9ded8;font-size:.95rem;font-family:Arial,sans-serif;font-weight:400}
+  .priceBox ul{list-style:none;color:#f1e8e2;font-size:.95rem;display:grid;gap:4px}
+  .priceBox ul li::before{content:"✓ ";color:var(--yellow)}
+
+  /* závěr */
+  .final{text-align:center;background:var(--yellow)}
+  .final h2{max-width:720px;margin:0 auto 16px}
+  .final .lead{margin:0 auto 32px;color:var(--brown)}
+  .final .btn{background:var(--brown);color:#fff;border-color:var(--brown)}
+  .final .btn:hover{background:#4d2a19;border-color:#4d2a19}
+  .contact{margin-top:38px;font-size:.95rem}
+  .contact a{text-decoration:underline;font-weight:700}
+  footer{padding:30px 0;background:#fff;border-top:1px solid var(--line);color:var(--grey);font-size:.85rem}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+  footer .logo{height:34px}
+  footer a{color:var(--link)}
+
+  @media(max-width:900px){
+    section{padding:60px 0}
+    .hero-grid,.outcomes{grid-template-columns:1fr}
+    .facts-grid{grid-template-columns:1fr 1fr}
+    .fact:nth-child(3){border-left:0}
+    .cards{grid-template-columns:1fr}
+    .term{grid-template-columns:1fr 1fr}
+    .term .btn{grid-column:1/-1;text-align:center}
+    details p{padding-left:0}
+    .logo{height:38px}
+  }
+
+  /* obchodní podmínky */
+  .vop{border-top:1px solid var(--line);font-size:.93rem}
+  .vop h2{font-size:1.8rem}
+  .vop h3{font-size:1.2rem;margin:36px 0 10px;scroll-margin-top:90px}
+  .vop h4{font-family:var(--head);font-weight:700;font-size:1rem;margin:20px 0 6px}
+  .vop h5{font-size:.95rem;margin:14px 0 4px}
+  .vop p,.vop li{color:#4a3329;max-width:900px}
+  .vop p{margin-bottom:10px}
+  .vop ul{margin:0 0 12px 22px}
+  .vop a{color:#856100;text-decoration:underline}
+  .vop-toc{margin:0 0 8px 22px;columns:2;max-width:700px}
+  .vop-toc li{margin-bottom:4px}
+  .copy{display:block;margin-top:6px}
+</style>
+</head>
+<body>
+
+<!-- Logo ICT Pro (SVG z www.skoleni-ict.cz) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="ictpro-logo" viewBox="0 0 236.16 65.66">
+    <path d="M260.39,116.8a8.1,8.1,0,0,0,.83,3.78,5.46,5.46,0,0,0,2.27,2.27,7.55,7.55,0,0,0,6.63,0,5.45,5.45,0,0,0,2.27-2.27,8.1,8.1,0,0,0,.83-3.78V105H283a21.76,21.76,0,0,0,8.1-1.44,16.44,16.44,0,0,0,5.94-4,17.43,17.43,0,0,0,3.64-6,22.84,22.84,0,0,0,1.24-7.63A22,22,0,0,0,300.84,79a17.79,17.79,0,0,0-2.89-5.37,17.2,17.2,0,0,0-4.3-3.83,19.21,19.21,0,0,0-5.27-2.31,21.85,21.85,0,0,0-5.81-.77H266.81a6.73,6.73,0,0,0-3.14.75,5.87,5.87,0,0,0-2.35,2.16,6.62,6.62,0,0,0-.92,3.5V116.8h0Zm12.83-38.65h6.89a10.37,10.37,0,0,1,4.45.88,6.63,6.63,0,0,1,3,2.61,8.2,8.2,0,0,1,1.07,4.26,7.44,7.44,0,0,1-3.84,6.57,9.62,9.62,0,0,1-4.63,1.11h-6.89V78.15Z" transform="translate(-169.16 -57.96)" fill="#3f1b00"/>
+    <path d="M305.85,116.8a8.1,8.1,0,0,0,.83,3.78,5.46,5.46,0,0,0,2.27,2.27,7.55,7.55,0,0,0,6.63,0,5.45,5.45,0,0,0,2.27-2.27,8.1,8.1,0,0,0,.83-3.78V100.57h0.16l15.76,19.88a14.14,14.14,0,0,0,1.54,1.7,5.24,5.24,0,0,0,1.85,1.08,8.23,8.23,0,0,0,2.71.38,6.85,6.85,0,0,0,3.1-.67,5.93,5.93,0,0,0,2-1.61,6.7,6.7,0,0,0,1.11-2,5.12,5.12,0,0,0,.34-1.7,6,6,0,0,0-.7-2.86,12.42,12.42,0,0,0-2-2.68l-11.17-12a17,17,0,0,0,7-2.93,14.5,14.5,0,0,0,4.54-5.44,17.2,17.2,0,0,0,1.61-7.47A18.07,18.07,0,0,0,344.21,75a15.86,15.86,0,0,0-6.55-6.09,21.91,21.91,0,0,0-10-2.19H312.27a6.73,6.73,0,0,0-3.14.75,5.87,5.87,0,0,0-2.35,2.16,6.63,6.63,0,0,0-.92,3.5V116.8h0Zm12.83-38.17h8.47a7.42,7.42,0,0,1,3.33.74,5.62,5.62,0,0,1,2.35,2.09,6.1,6.1,0,0,1,.9,3.27,6.79,6.79,0,0,1-.77,3.22,5.8,5.8,0,0,1-2.24,2.27,7.26,7.26,0,0,1-3.56.84h-8.47V78.63Z" transform="translate(-169.16 -57.96)" fill="#3f1b00"/>
+    <path d="M351.87,82.79a38.31,38.31,0,0,0,0,24.31c5,13.77,20.13,18.66,32.94,15.59l19.3-18a37.77,37.77,0,0,0,1.22-9.74,35.91,35.91,0,0,0-2-12.16c-7.59-20.25-43.3-22.5-51.48,0h0Zm25.75,2.47a9.83,9.83,0,1,1-9.83,9.83A9.83,9.83,0,0,1,377.62,85.26Z" transform="translate(-169.16 -57.96)" fill="#3f1b00"/>
+    <path d="M172.56,117.19a7,7,0,0,0,.79,3.25,5.94,5.94,0,0,0,2.16,2.3,6.39,6.39,0,0,0,6.44,0,5.94,5.94,0,0,0,2.16-2.3,7,7,0,0,0,.79-3.25V86.94a7,7,0,0,0-.79-3.25,5.94,5.94,0,0,0-2.16-2.3,6.39,6.39,0,0,0-6.44,0,5.94,5.94,0,0,0-2.16,2.3,6.94,6.94,0,0,0-.79,3.25v30.25Z" transform="translate(-169.16 -57.96)" fill="#fbba00"/>
+    <path d="M169.16,67.53a9.48,9.48,0,0,0,1.32,4.86,9.56,9.56,0,0,0,16.51,0,9.61,9.61,0,0,0-3.43-13.14,9.56,9.56,0,0,0-13.08,3.43A9.44,9.44,0,0,0,169.16,67.53Z" transform="translate(-169.16 -57.96)" fill="#fbba00"/>
+    <path d="M188.72,101.27a25.78,25.78,0,0,0,1.49,8.74,21.57,21.57,0,0,0,4.24,7.09,19.22,19.22,0,0,0,6.56,4.77,21,21,0,0,0,8.54,1.74,20.81,20.81,0,0,0,3.41-.3,24.88,24.88,0,0,0,3.87-.92,17.13,17.13,0,0,0,3.63-1.65,8.87,8.87,0,0,0,2.69-2.42,5.59,5.59,0,0,0,1.06-3.26,5.49,5.49,0,0,0-.69-2.57,5.87,5.87,0,0,0-1.8-2.06,4.57,4.57,0,0,0-2.59-.83,4.79,4.79,0,0,0-1.52.33l-2,.74a19.14,19.14,0,0,1-2.61.74,18,18,0,0,1-3.48.33,8,8,0,0,1-3.63-.83,7.54,7.54,0,0,1-2.65-2.26,10.31,10.31,0,0,1-1.64-3.33,15,15,0,0,1,0-8.08,9.9,9.9,0,0,1,1.69-3.33,7.9,7.9,0,0,1,2.86-2.26,9.77,9.77,0,0,1,4.08-.83,13.31,13.31,0,0,1,3,.32,14,14,0,0,1,2.07.71c0.59,0.26,1.19.5,1.77,0.71a6.79,6.79,0,0,0,2,.32,4.72,4.72,0,0,0,2.59-.77,5.12,5.12,0,0,0,1.8-2,6.49,6.49,0,0,0,.69-3,5.93,5.93,0,0,0-1-3.38,7.86,7.86,0,0,0-2.57-2.34,14.87,14.87,0,0,0-3.54-1.47,26.73,26.73,0,0,0-3.89-.77,33.47,33.47,0,0,0-3.66-.21A20.83,20.83,0,0,0,201,80.68a19.22,19.22,0,0,0-6.56,4.77,21.57,21.57,0,0,0-4.24,7.09A25.78,25.78,0,0,0,188.72,101.27Z" transform="translate(-169.16 -57.96)" fill="#fbba00"/>
+    <path d="M234.18,117.19a7,7,0,0,0,.79,3.25,5.94,5.94,0,0,0,2.16,2.3,6.39,6.39,0,0,0,6.44,0,5.94,5.94,0,0,0,2.16-2.3,7,7,0,0,0,.79-3.25V92.4h3.41a9.14,9.14,0,0,0,3.45-.59,4.76,4.76,0,0,0,2.24-1.87,6.9,6.9,0,0,0,0-6.47,4.76,4.76,0,0,0-2.24-1.87,9.14,9.14,0,0,0-3.45-.59h-3.41V72.92a6.94,6.94,0,0,0-.79-3.25,5.94,5.94,0,0,0-2.16-2.3,6.39,6.39,0,0,0-6.44,0,5.94,5.94,0,0,0-2.16,2.3,7,7,0,0,0-.79,3.25V81h-1.43a9.14,9.14,0,0,0-3.45.59,4.76,4.76,0,0,0-2.24,1.87,6.9,6.9,0,0,0,0,6.47,4.76,4.76,0,0,0,2.24,1.87,9.14,9.14,0,0,0,3.45.59h1.43v24.79Z" transform="translate(-169.16 -57.96)" fill="#fbba00"/>
+  </symbol>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <a href="https://www.skoleni-ict.cz" rel="noopener" aria-label="ICT Pro – školení"><svg class="logo" viewBox="0 0 236.16 65.66" role="img" aria-label="ICT Pro"><use href="#ictpro-logo"/></svg></a>
+    <a class="btn" href="#terminy">Vybrat termín</a>
+  </div>
+</header>
+
+<main>
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">Kurz CLVC · Claude AI · 2 dny</span>
+      <h1>Vytvořte web a aplikaci <em>bez programování.</em></h1>
+      <p class="lead">Popíšete, co chcete. Claude to vytvoří. Za dva praktické dny si postavíte vlastní web, interaktivní nástroj i automatizační skript – a nepotřebujete k tomu umět kódovat.</p>
+      <div class="cta-row">
+        <a class="btn" href="#terminy">Zobrazit termíny a objednat</a>
+        <a class="btn ghost" href="#osnova">Co se naučíte</a>
+      </div>
+      <div class="badges">
+        <span class="badge">Praha · Brno · hybridně</span>
+        <span class="badge">Certifikát ICT Pro</span>
+        <span class="badge">Licence Claude zajištěna</span>
+      </div>
+    </div>
+    <div class="mock" aria-hidden="true">
+      <div class="dots"><i></i><i></i><i></i></div>
+      <div class="bubble me"><small>Vy</small>Potřebuju jednoduchou kalkulačku nabídek pro náš tým a webovou vizitku.</div>
+      <div class="bubble ai"><small>Claude</small>Nejdřív navrhnu plán, pak vytvořím první verzi. Chcete ji hned zveřejnit?<div class="bar"><b></b></div></div>
+      <div class="bubble me"><small>Vy</small>Ano. A změň barvy podle loga.</div>
+    </div>
+  </div>
+</section>
+
+<!-- FAKTA -->
+<div class="facts">
+  <div class="wrap">
+    <div class="facts-grid">
+      <div class="fact"><b>2 dny</b><span>každý den 9:00–17:00</span></div>
+      <div class="fact"><b>0 řádků kódu</b><span>žádné předchozí znalosti</span></div>
+      <div class="fact"><b>6 termínů</b><span>v roce 2027, Praha a Brno</span></div>
+      <div class="fact"><b>19 000 Kč</b><span>bez DPH za osobu</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- PROČ -->
+<section class="white">
+  <div class="wrap">
+    <span class="eyebrow">Proč vibe coding</span>
+    <h2>Nápad máte. Dosud chyběl programátor.</h2>
+    <p class="lead">Vibe coding znamená, že místo psaní kódu AI popisujete, co potřebujete, a ladíte výsledek v rozhovoru. Naučíte se to dělat systematicky, bezpečně a s výsledkem, který opravdu funguje.</p>
+    <div class="cards">
+      <div class="card"><div class="ic">🚀</div><h3>Rychlé výsledky</h3><p>Z nápadu na funkční prototyp během jedné lekce. Žádné čekání na vývojáře ani na rozpočet.</p></div>
+      <div class="card"><div class="ic">🧭</div><h3>Jistota místo hádání</h3><p>Naučíte se stavět prompty, vést AI krok za krokem a poznat, kdy se zasekla a jak ji vrátit na správnou cestu.</p></div>
+      <div class="card"><div class="ic">🛡️</div><h3>Bezpečně a s rozmyslem</h3><p>Znáte limity AI, halucinace i rizika u citlivých dat. Víte, kdy AI použít a kdy raději ne.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- VÝSTUPY -->
+<section>
+  <div class="wrap outcomes">
+    <div>
+      <span class="eyebrow">Co získáte</span>
+      <h2>Z kurzu odejdete s hotovými věcmi, ne jen s poznámkami.</h2>
+      <ul class="checks">
+        <li><div><strong>Přehled možností a limitů generativní AI</strong><span>Víte, co AI zvládne dnes a kde si dát pozor.</span></div></li>
+        <li><div><strong>Claude nastavený podle vás</strong><span>Paměť, projekty a dovednosti pro opakované úkoly.</span></div></li>
+        <li><div><strong>Techniky promptování</strong><span>Kvalitní výstupy napoprvé, ne po dvaceti pokusech.</span></div></li>
+        <li><div><strong>Praxe s GitHubem a verzováním</strong><span>Změny můžete kdykoli vrátit zpět.</span></div></li>
+      </ul>
+    </div>
+    <div class="deliver">
+      <h3>Konkrétní výstupy z kurzu</h3>
+      <ul>
+        <li>Vlastní web publikovaný zdarma na GitHub Pages</li>
+        <li>Interaktivní nástroj (kalkulačka, formulář nebo kvíz)</li>
+        <li>Automatizační skript pro opakující se úkoly</li>
+        <li>Sada promptů připravená k dalšímu použití</li>
+        <li>Oficiální certifikát ICT Pro</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- OSNOVA -->
+<section class="white" id="osnova">
+  <div class="wrap">
+    <span class="eyebrow">Osnova</span>
+    <h2>8 modulů od prvního promptu po sub-agenty.</h2>
+    <p class="lead">Kurz je prakticky zaměřený. Každé téma si hned vyzkoušíte na vlastním projektu.</p>
+    <div class="syll">
+      <details open><summary><span class="n">1</span>Úvod do AI a Claude</summary><p>Jak funguje generativní AI, v čem se vibe coding liší od klasického programování, jaké má AI limity (halucinace, zastaralé informace, citlivá data) a jak vybrat model podle úlohy.</p></details>
+      <details><summary><span class="n">2</span>Efektivní promptování</summary><p>Jak postavit dobrý prompt, proč nejdřív plán a až potom kód, jak výstup postupně zpřesňovat a co dělat, když se AI zasekne.</p></details>
+      <details><summary><span class="n">3</span>Personalizace Claude</summary><p>Paměť, projekty s vlastní znalostní bází, dovednosti pro opakovaná workflow, styly odpovědí a propojení s Google Diskem a Gmailem.</p></details>
+      <details><summary><span class="n">4</span>Kde s Claude pracovat</summary><p>Přehled rozhraní (Chat, Cowork, Claude Code, Claude Design), rozhodovací tabulka, artefakty a postup prototyp → commit → publikace.</p></details>
+      <details><summary><span class="n">5</span>GitHub a verzování</summary><p>Repozitáře, commity, větve, návrat ke staré verzi, GitHub Pages a to, co do repozitáře nepatří.</p></details>
+      <details><summary><span class="n">6</span>Praktický projekt: vlastní web</summary><p>Portfolio nebo vizitka, iterace s Claude, publikace na GitHub Pages a napojení vlastní domény.</p></details>
+      <details><summary><span class="n">7</span>Interaktivní aplikace</summary><p>Kalkulačka, formulář nebo kvíz, trvalé ukládání dat a AI přímo uvnitř aplikace.</p></details>
+      <details><summary><span class="n">8</span>Sub-agenti</summary><p>Kontextové okno a jeho limity, tvorba specialisty (například kontrola textů nebo revize kódu), paralelní běh a levnější model pro jednoduché úkoly.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- PRO KOHO -->
+<section>
+  <div class="wrap">
+    <span class="eyebrow">Pro koho je kurz</span>
+    <h2>Pro každého, kdo si myslí, že programování není pro něj.</h2>
+    <div class="aud">
+      <span>📊 Analytici a datoví pracovníci</span>
+      <span>📣 Marketéři</span>
+      <span>🗂️ Projektoví manažeři</span>
+      <span>🧑‍💼 HR a administrativa</span>
+      <span>💡 Všichni, kdo chtějí tvořit</span>
+    </div>
+    <p class="note">Stačí základní práce s počítačem a internetem. Programátorské znalosti nepotřebujete. Placený účet Claude mít nemusíte: na dobu výuky a týden po kurzu vám přidělíme licenci.</p>
+  </div>
+</section>
+
+<!-- TERMÍNY -->
+<section class="white" id="terminy">
+  <div class="wrap">
+    <span class="eyebrow">Termíny a cena</span>
+    <h2>Vyberte si termín a místo.</h2>
+    <p class="lead">U hybridních termínů si při objednávce zvolíte, zda přijdete do učebny, nebo se připojíte online.</p>
+    <div class="terms">
+      <div class="term"><b>28.–29. 1. 2027</b><span>Praha</span><span><span class="tag pres">pouze prezenčně</span></span><a class="btn" data-t="49044" href="#">Objednat</a></div>
+      <div class="term"><b>25.–26. 2. 2027</b><span>Brno</span><span><span class="tag pres">pouze prezenčně</span></span><a class="btn" data-t="49045" href="#">Objednat</a></div>
+      <div class="term"><b>29.–30. 3. 2027</b><span>Praha</span><span><span class="tag">hybridně</span></span><a class="btn" data-t="49052" href="#">Objednat</a></div>
+      <div class="term"><b>19.–20. 5. 2027</b><span>Praha</span><span><span class="tag">hybridně</span></span><a class="btn" data-t="49178" href="#">Objednat</a></div>
+      <div class="term"><b>20.–21. 5. 2027</b><span>Brno</span><span><span class="tag">hybridně</span></span><a class="btn" data-t="49050" href="#">Objednat</a></div>
+      <div class="term"><b>12.–13. 8. 2027</b><span>Brno</span><span><span class="tag">hybridně</span></span><a class="btn" data-t="49051" href="#">Objednat</a></div>
+    </div>
+    <div class="priceBox">
+      <div class="p">19 000 Kč <small>bez DPH za osobu · 22 990 Kč včetně 21% DPH</small></div>
+      <ul>
+        <li>2 dny praktické výuky</li>
+        <li>Licence Claude na dobu kurzu a týden navíc</li>
+        <li>Certifikát ICT Pro</li>
+      </ul>
+    </div>
+    <p class="note">Praha: budova Opatov Park, Líbalova 1, Praha 11 – Chodov. Brno: budova COMGUARD, Sochorova 38. Firmy mohou čerpat dotaci Vzdělávání pro firmy 2026–2028. Chcete školit celý tým? Nabízíme i privátní školení na míru, také v angličtině.</p>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section>
+  <div class="wrap">
+    <span class="eyebrow">Časté otázky</span>
+    <h2>Než se rozhodnete.</h2>
+    <div class="faq">
+      <details><summary>Musím umět programovat?</summary><p>Ne. Kurz je určen lidem bez programátorských znalostí. Stačí běžná práce s počítačem a internetem.</p></details>
+      <details><summary>Potřebuji vlastní placený účet Claude?</summary><p>Nepotřebujete. Na dobu výuky a týden po kurzu vám přidělíme licenci. Pokud chcete, můžete si účet založit předem.</p></details>
+      <details><summary>Mohu se zúčastnit online?</summary><p>Ano, u hybridních termínů si při objednávce vyberete účast v učebně nebo online. Termíny v Praze v lednu a v Brně v únoru jsou pouze prezenční.</p></details>
+      <details><summary>Dostanu potvrzení o absolvování?</summary><p>Ano, po absolvování získáte oficiální certifikát ICT Pro.</p></details>
+      <details><summary>Můžeme kurz objednat pro celý tým?</summary><p>Ano. Privátní školení proběhne v učebně, ve vaší firmě nebo online a obsah i délku lze přizpůsobit. Využít lze i dotaci Vzdělávání pro firmy 2026–2028.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ZÁVĚREČNÁ VÝZVA -->
+<section class="final">
+  <div class="wrap">
+    <h2>Přestaňte nápady odkládat. Začněte je stavět.</h2>
+    <p class="lead">Za dva dny budete mít vlastní web, nástroj i skript a jistotu, že to zvládnete znovu.</p>
+    <a class="btn" href="#terminy">Vybrat termín</a>
+    <p class="contact">Dotazy rádi zodpovíme: Klára Homolková, <a href="tel:+420775864951">+420 775 864 951</a>, <a href="mailto:klara.homolkova@ictpro.cz">klara.homolkova@ictpro.cz</a><br>
+    Detail kurzu: <a href="https://www.skoleni-ict.cz/kurz/Claude-AI-vibe-coding-a-tvorba-aplikaci-bez-programovani-CLVC.aspx" rel="noopener">skoleni-ict.cz</a></p>
+  </div>
+</section>
+<!-- OBCHODNÍ PODMÍNKY -->
+<section class="white vop" id="obchodni-podminky">
+  <div class="wrap">
+    <h2>Obchodní podmínky</h2>
+    <ol class="vop-toc">
+      <li><a href="#vop-1">Základní ustanovení</a></li>
+      <li><a href="#vop-2">Přihlášení do kurzu</a></li>
+      <li><a href="#vop-3">Platební podmínky</a></li>
+      <li><a href="#vop-4">Storno podmínky</a></li>
+      <li><a href="#vop-5">Organizace kurzů</a></li>
+      <li><a href="#vop-6">Náplň kurzů</a></li>
+      <li><a href="#vop-7">Reklamační řád</a></li>
+      <li><a href="#vop-8">Záruka získaných znalostí</a></li>
+      <li><a href="#vop-9">Organizační změny</a></li>
+      <li><a href="#vop-10">Ochrana autorských práv</a></li>
+      <li><a href="#vop-11">Ochrana osobních údajů</a></li>
+    </ol>
+
+    <h3 id="vop-1">Základní ustanovení</h3>
+    <p>Tyto všeobecné obchodní podmínky (dále jen "VOP") upravují vztahy mezi smluvními stranami, kdy na jedné straně je společnost ICT Pro, s. r. o., IČ 46971441, DIČ CZ46971441, se sídlem Sochorova 3209/38, 616 00 Brno-Žabovřesky, zapsaná v obchodním rejstříku vedeném v Brně, sp. zn. 7301 C jako prodávající (dále jen "ICT Pro") a na straně druhé je zákazník (dále jen "Zákazník").</p>
+    <p>Podrobné informace o ICT Pro jsou uvedeny na webové stránce <a href="https://www.ictpro.cz" rel="noopener">https://www.ictpro.cz</a> v sekci "O firmě".</p>
+    <p>Zákazník podáním objednávky potvrzuje, že se před uzavřením smlouvy seznámil s těmito VOP, a že s nimi výslovně souhlasí, a to ve znění platném a účinném v momentě odeslání objednávky.</p>
+    <p>Zákazník si je vědom, že mu koupí produktů, jež jsou v obchodní nabídce ICT Pro, nevznikají žádná práva na používání registrovaných značek, obchodních názvů, firemních log, aj. ICT Pro nebo smluvních partnerů ICT Pro, není-li v konkrétním případě zvláštní smlouvou sjednáno jinak.</p>
+    <p>Zákazník se rovněž zavazuje, že získané materiály nebude šířit dál a poskytovat třetím stranám anebo je využívat ke své vlastní obdobné obchodní činnosti (vzdělávání).</p>
+
+    <h3 id="vop-2">Přihlášení do kurzu</h3>
+    <p>Přihlášky na kurzy zajišťované školicím centrem ICT Pro jsou přijímány e-mailem nebo prostřednictvím formuláře na webových stránkách. Elektronické přihlášky jsou považovány za závazné. Zařazení všech přihlášených je prováděno podle pořadí došlých objednávek.</p>
+    <p>Po přihlášení obdrží Zákazník obratem automatické potvrzení o přijetí přihlášky. Nejpozději jeden až dva týdny před zahájením kurzu obdrží Zákazník závazné potvrzení termínu spolu s pozvánkou a dalšími upřesňujícími detaily. V případě, že kapacita zvoleného kurzu je již vyčerpána, budete kontaktováni zákaznickým servisem s nabídkou alternativních termínů konání.</p>
+
+    <h3 id="vop-3">Platební podmínky</h3>
+    <p>Po potvrzení objednávky a termínu školení obdrží Zákazník proforma fakturu na úhradu kurzovného. Platbu probíhá bankovním převodem.</p>
+    <p>Služby poskytnuté našim stálým Zákazníkům (právnickým osobám) fakturujeme po skončení kurzu, poté co máme jistotu, že vše proběhlo v pořádku a k plné spokojenosti našich Zákazníků. Šetříme tak sobě i našim Zákazníkům čas se zpracováváním zálohových faktur. Fakturu je Zákazník povinen uhradit nejpozději ke dni splatnosti, tj. zpravidla do 14 dnů, pokud není předem dohodnuto jinak.</p>
+    <p>Ceny kurzů zpravidla zahrnují:</p>
+    <ul>
+      <li>služby kvalifikovaného školitele,</li>
+      <li>přípravu školení, popřípadě i přizpůsobení osnovy požadavkům Zákazníka,</li>
+      <li>knižní publikaci k danému tématu, případně studentský manuál v tištěné nebo elektronické podobě (je-li to uvedené ve specifikaci kurzu pod osnovou),</li>
+      <li>zajištění dokumentace ke školení (prezenční listiny apod.),</li>
+      <li>vydání certifikátu o absolvování kurzu,</li>
+      <li>zabezpečení výstupů a zpětné vazby pro zadavatele (na vyžádání),</li>
+      <li>psací potřeby (poznámkový blok a tužka),</li>
+      <li>oběd (ve vybraných restauracích); v případě, že je v ceně kurzu,</li>
+      <li>občerstvení o přestávkách (káva, čaj, sladké a slané pochutiny, minerálky apod.),</li>
+      <li>využívání našich vzdělávacích prostor, strojový čas počítačů atd.</li>
+    </ul>
+    <h4>Pro držitele karet Sphere</h4>
+    <p>Pokud jste držiteli platné aktivované karty Sphere, máte nárok na slevu ve výši 10 % z běžné ceny kurzu a slevu 15 % u karet typu VIP. Slevu Sphere nelze kombinovat s dalšími slevami nebo cenově zvýhodněnými akcemi ICT Pro s.r.o. Cenová zvýhodnění kartou Sphere lze uplatnit na otevřené kurzy pro veřejnost, nikoli pro objednání firemního kurzu pro skupinu zájemců z konkrétní společnosti.</p>
+    <p>Pro uplatnění slevy musíte zadat číslo Vaší karty Sphere do pole „Poznámka“ v přihlašovacím formuláři, pokud se hlásíte přes naše webové stránky, případně uvést do emailu, pokud se hlásíte prostřednictvím emailu. My Vám následně po ověření platnosti karty budeme automaticky účtovat sníženou cenu školení o danou výši slevy.</p>
+
+    <h3 id="vop-4">Storno podmínky</h3>
+    <h4>Kurzy a semináře</h4>
+    <p>Bezplatné zrušení kurzu (storno) nebo přesun konání kurzu přijímáme písemně pět a více pracovních dnů před začátkem kurzu. Výjimkou jsou kurzy z oblasti Oracle, Cisco Systems, Citrix, IBM, JBoss, ITIL, Prince2, Sybase, VMware, kde je nutný přesun nebo storno minimálně deset pracovních dnů před datem konání.</p>
+    <p>Pokud Zákazník oznámí svou neúčast na kurzu dva až čtyři pracovní dny před zahájením kurzu, účtujeme 50% ceny školného. Pokud je účast zrušena jeden a méně dní před zahájením školení, je účtována plná cena školení. U kurzů nezaniká nárok na bezplatné zopakování kurzu v rámci Garance získaných vědomostí. Zákazník tak může bezplatně kurz navšívit při některé z jeho pozdějších realizací.</p>
+    <p>Pokud by školení bylo pořádáno pouze pro pracovníky zákazníka a bylo by třeba je v dané chvíli odvolat, snažíme se najít jiný, pro všechny přijatelný termín. Naše zákazníky v tomto případě nijak nepenalizujeme. Pokud bychom v takovém případě vynaložili marně prostředky např. na zapůjčení techniky, ubytování lektora apod., snažíme se dohodnout se Zákazníkem na kompenzaci našich nákladů v dalším termínu kurzu.</p>
+    <p>Školicí centrum si vyhrazuje právo kurz pět dnů před začátkem odvolat (např. pro nedostatek řádně přihlášených studentů). V takovém případě budou všichni zájemci neprodleně informováni a bude s nimi dohodnut náhradní termín konání kurzu. V případě přihlášení studenta na kurz, na který není mnoho zájemců, snažíme se dohodnout na individuálním uzavřeném kurzu za co nejvýhodnějších podmínek pro Zákazníka a přijatelných podmínek pro nás.</p>
+    <h4>Testy a zkoušky</h4>
+    <p>Storno nebo přesun konání testů registrovaných prostřednictvím ICT Pro je možné učinit pouze písemně el.formou, a to nejpozději dva pracovní dny předem a to do 16:00.</p>
+    <h4>Konference a události</h4>
+    <p>Bezplatné storno konference nebo události přijímáme písemně více jak 14 pracovních dnů před začátkem konference nebo události.</p>
+
+    <h3 id="vop-5">Organizace kurzů</h3>
+    <p>Školení standardně probíhají v učebnách Školicího centra ICT Pro v Brně, na ulici Sochorova 38, nebo v Praze, na ulici Líbalova 1. Po vzájemné dohodě pořádáme běžně kurzy i ve školicích prostorách Zákazníka, případně v učebnách našich partnerských výukových středisek nebo v námi či Zákazníkem pronajatých prostorách. Místa konání kurzů školicího centra naleznete na webových stránkách ICT Pro v sekci „Kontakt“.</p>
+
+    <h3 id="vop-6">Náplň kurzů</h3>
+    <h4>Úvodní ustanovení</h4>
+    <p>Nabízený obsah standardních kurzů, zveřejněných na našem webovém portále, garantujeme pouze za předpokladu standardního průběhu kurzu a dodržení všech vstupních předpokladů pro účast na školení všemi účastníky.</p>
+    <h4>Flexibilita obsahu</h4>
+    <p>Vzhledem k tomu, že naše školení jsou interaktivní a lektoři často reagují na individuální potřeby a požadavky účastníků, může dojít k operativnímu přidání nových témat do výuky nad rámec původního programu nebo ke změnám v obsahu a tempu probírané látky, aby byly lépe splněny potřeby dané školené skupiny. Tato změna může zahrnovat i přizpůsobení tempa a obsahu kurzu možnostem, dosavadním zkušenostem a vstupním znalostem většiny z dané cílové skupiny.</p>
+    <h4>Garance pokrytí náplně kurzů</h4>
+    <p>V důsledku výše popsané flexibility může během školení dojít k úpravě náplně kurzu.</p>
+    <p>Například v situaci, kdy pomalejší tempo skupiny bude vyžadovat více času věnovanému základním tématům a časová dotace následně neumožní věnovat se pokročilým tématům na konci školení.</p>
+    <p>Zaručujeme však, že v průběhu veřejného školení bude probráno alespoň 75% z nabízeného obsahu. Toto ujištění neplatí, pokud nedodržení plného obsahu kurzu vychází z výslovného přání všech účastníků.</p>
+    <h4>Kompenzace</h4>
+    <p>Pokud bude během veřejného školení probráno méně než 75% z předem deklarovaného obsahu a nebude toto nedodržení způsobeno požadavky účastníků, či nároky na flexibilitu, zavazujeme se k dohodě s dotčeným klientem o adekvátní kompenzaci za nenaplněné vzdělávací cíle.</p>
+
+    <h3 id="vop-7">Reklamační řád</h3>
+    <h4>Nárok na uplatnění reklamace</h4>
+    <h5>Pozdní příchod lektora o více než 15 minut</h5>
+    <p>Je-li pozdní příchod lektora způsoben vlivy, jež nebyl schopný ovlivnit (zpoždění hromadných dopravních prostředků, dopravní nehoda na cestě, okolnosti způsobené vyšší mocí), nejedná se o pochybení ze strany lektora. Zameškaný čas je možné po dohodě lektora s účastníky nahradit například prodloužením délky školení.</p>
+    <h5>Nedostatečná znalost problematiky</h5>
+    <p>Výklad se odvíjí od osnovy kurzu. Tvoří-li lektor výklad neustálým doplňováním svých vlastních znalostí (vyhledávání základních informací o probírané problematice, vyhledávání příkladů) nebo podává-li lektor mylné či smyšlené informace, jedná se o nedostatečnou znalost problematiky.</p>
+    <p>Jestliže však lektor (po domluvě s účastníky kurzu) probírá látku nad rámec osnovy, není vyhledávání si informací a příprava příkladu v průběhu kurzu pokládáno za pochybení lektora. Lektor však musí být schopen zhodnotit, zda se nejedná o komplikovanou přípravu, která by zabrala příliš mnoho času.</p>
+    <h5>Nefunkční hardware v učebnách ICT Pro</h5>
+    <p>Výjimka: ICT Pro nenese odpovědnost za hardware v externích prostorách Zákazníka a za vlastní techniku účastníků kurzu.</p>
+    <h5>Nezajištění lektora</h5>
+    <p>Výjimka: ICT Pro nenese odpovědnost za zásah vyšší moci (např. úmrtí lektora, náhlá nemoc, dopravní nehoda apod.)</p>
+    <h4>Zánik nároku na uplatnění reklamace</h4>
+    <p>Jestliže je pochybení na straně Zákazníka, zaniká Zákazníkovi nárok na uplatnění reklamace.</p>
+    <p>Pro úspěšné absolvování kurzu je potřeba, aby Zákazník splňoval podmínku Předpokládaných znalostí. Předpokládané znalosti pro daný kurz jsou nezbytné pro správné pochopení výkladu. Předpokládané znalosti naleznete vypsány pod osnovou většiny kurzů. Nemá-li nebo nerespektuje-li Zákazník Předpokládané znalosti a přihlásí se do kurzu, není nepřínosné absolvování kurzu Zákazníkem selháním lektora, a tudíž nemá Zákazník nárok na uplatnění reklamace.</p>
+
+    <h3 id="vop-8">Záruka získaných znalostí</h3>
+    <p>Záruka získaných znalostí představuje exkluzivní výhodu určenou všem absolventům standardních otevřených kurzů pořádaných školicím centrem ICT Pro v jejích interních prostorách či na jejích online kurzech. Princip této služby spočívá v možnosti bezplatného zopakování si již absolvovaného kurzu. Podmínkou je nutná registrace do dvanácti měsíců od posledního dne konání absolvovaného školení.</p>
+    <p>Není možné využívat této garance pro přechod na vyšší verzi školeného produktu. Zákazník opakovaného kurzu již neobdrží bezplatně publikaci či manuál ke školení.</p>
+
+    <h3 id="vop-9">Organizační změny</h3>
+    <p>Školicí centrum ICT Pro si vyhrazuje právo přesunout datum konání kurzu z důvodů, které nemůže ovlivnit (zásah vyšší moci, přerušení dodávky proudu, náhlé onemocnění lektora atd.)</p>
+    <p>Školicí centrum ICT Pro si rovněž vyhrazuje právo neuskutečnit plánovaný kurz v původně nabízeném termínu a to případě, že není závazně přihlášeno potřebné minimum účastníků. O této skutečnosti bude Zákazník informován nejpozději pět pracovních dní před začátkem kurzu. Toto se nevztahuje na kurzy s označením Garantovaný termín.</p>
+
+    <h3 id="vop-10">Ochrana autorských práv</h3>
+    <p>Je výslovně zakázáno bez předchozího písemného souhlasu společnosti ICT Pro pořizovat a sdílet audio/video nahrávky jak prezenčních, tak i online kurzů. Porušení tohoto ustanovení může být sankcionováno smluvní pokutou ve výši 100 000 Kč.</p>
+
+    <h3 id="vop-11">Ochrana osobních údajů</h3>
+    <p>ICT Pro prohlašuje, že všechny zákazníkem poskytnuté osobní údaje budou shromažďovány a zpracovány pouze pro účely poskytované služby v rámci ICT Pro, která se zavazuje nakládat s nimi v souladu se zákonem č. 101/2000 Sb. Právní základ zpracování osobních údajů splnění povinnosti chránit osobní údaje podle ZOOU (do 24. 5. 2018) a podle GDPR – General Data Protection Regulation (od 25. 5. 2018).</p>
+    <p>Zákazník podáním přihlášky prohlašuje, že v souladu se zákonem č. 101/2000 Sb., o ochraně osobních údajů, souhlasí se zpracování veškerých svých osobních údajů uvedených v přihlášce, které poskytl ICT Pro, za účelem uzavření smluvního vztahu.</p>
+    <p>Podrobné informace týkající se zpracování osobních údajů jsou uvedeny v samostatném dokumentu <a href="https://www.skoleni-ict.cz/ofirme_osobni_udaje.aspx" rel="noopener">PROHLÁŠENÍ O OCHRANĚ SOUKROMÍ.</a></p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <svg class="logo" viewBox="0 0 236.16 65.66" role="img" aria-label="ICT Pro"><use href="#ictpro-logo"/></svg>
+    <div>© 2026 ICT Pro s.r.o. | tel.: <a href="tel:+420517546191">+420 517 546 191</a> | <a href="mailto:skoleni@ictpro.cz">skoleni@ictpro.cz</a> | <a href="https://www.skoleni-ict.cz" rel="noopener">www.skoleni-ict.cz</a> | <a href="https://www.ictpro.cz" rel="noopener">www.ictpro.cz</a> | <a href="#obchodni-podminky">Obchodní podmínky</a></div>
+  </div>
+</footer>
+
+<script>
+  // Odkazy na objednávku; UTM parametry z kampaně se předávají dál.
+  (function(){
+    var base = "https://www.skoleni-ict.cz/Objednavka_kurzu.aspx?K=CLVC&T=";
+    var extra = "";
+    try {
+      var p = new URLSearchParams(location.search), keep = [];
+      p.forEach(function(v,k){ if(/^utm_/i.test(k)) keep.push(encodeURIComponent(k)+"="+encodeURIComponent(v)); });
+      if(keep.length) extra = "&" + keep.join("&");
+    } catch(e){}
+    document.querySelectorAll("a[data-t]").forEach(function(a){
+      a.href = base + a.getAttribute("data-t") + extra;
+      a.target = "_blank"; a.rel = "noopener";
+    });
+  })();
+</script>
+</body>
+</html>
